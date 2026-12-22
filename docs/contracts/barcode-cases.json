@@ -1,0 +1,32 @@
+{
+  "raw": [
+    {"input": "P66S4X00", "kind": "PART", "value": "66S4X00"},
+    {"input": "SCABTEST00001", "kind": "SERIAL", "value": "CABTEST00001"},
+    {"input": "  SCABTEST00001\r\n", "kind": "SERIAL", "value": "CABTEST00001"},
+    {"input": "p66s4x00", "kind": "PART", "value": "66S4X00"},
+    {"input": "S000123", "kind": "SERIAL", "value": "000123"},
+    {"input": "SS123", "kind": "SERIAL", "value": "S123"},
+    {"input": "PP1", "kind": "PART", "value": "P1"},
+    {"input": "", "error": true},
+    {"input": "   ", "error": true},
+    {"input": "P", "error": true},
+    {"input": "S", "error": true},
+    {"input": "X12345", "error": true},
+    {"input": "66S4X00", "error": true},
+    {"input": "S12 34", "error": true},
+    {"input": "S-1234", "error": true},
+    {"input": "(P)66S4X00", "error": true},
+    {"input": "SÑ123", "error": true},
+    {"input": "S1234567890123456789012345678901234567890123456789012345678901234567890", "error": true}
+  ],
+  "manual": [
+    {"input": "SABC123", "value": "SABC123"},
+    {"input": "P100", "value": "P100"},
+    {"input": " cabtest01 ", "value": "CABTEST01"},
+    {"input": "000123", "value": "000123"},
+    {"input": "", "error": true},
+    {"input": "ABC 123", "error": true},
+    {"input": "=SUM(A1)", "error": true},
+    {"input": "ß12", "error": true}
+  ]
+}
