@@ -121,18 +121,17 @@ def test_private_storage(settings: Settings) -> None:  # CA-035
     out = io.BytesIO()
     Image.new("RGB", (50, 50), "teal").save(out, "PNG")
     key = store.upload(process_image(out.getvalue(), settings))
-    bucket = f"{settings.supabase_url}/storage/v1/object"
+    objects = f"{settings.supabase_url}/storage/v1/object"
+    bucket = settings.supabase_storage_bucket
     anon = {"apikey": settings.supabase_publishable_key}
     try:
         url = store.signed_urls([key])[key]
         ok = httpx.get(url)
         assert (ok.status_code, ok.headers["content-type"]) == (200, "image/webp")
         assert httpx.get(url[:-4] + "AAAA").status_code >= 400
-        assert httpx.get(f"{bucket}/public/{settings.supabase_storage_bucket}/{key}").status_code >= 400
-        assert (
-            httpx.get(f"{bucket}/{settings.supabase_storage_bucket}/{key}", headers=anon).status_code >= 400
-        )
-        upload = httpx.post(f"{bucket}/{settings.supabase_storage_bucket}/x.webp", headers=anon, content=b"x")
+        assert httpx.get(f"{objects}/public/{bucket}/{key}").status_code >= 400
+        assert httpx.get(f"{objects}/{bucket}/{key}", headers=anon).status_code >= 400
+        upload = httpx.post(f"{objects}/{bucket}/x.webp", headers=anon, content=b"x")
         assert upload.status_code >= 400
     finally:
         store.delete(key)

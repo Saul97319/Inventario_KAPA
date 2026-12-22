@@ -88,11 +88,13 @@ def apply_filters(query: AnySelect, f: MovementFilters, tz: ZoneInfo) -> AnySele
         query = query.where(Movement.id.in_(items))
     if f.q:
         term = like(f.q)
-        by_code = select(MovementItem.movement_id).where(
-            or_(
-                MovementItem.serial_number_snapshot.ilike(term), MovementItem.part_number_snapshot.ilike(term)
-            )
+        # Serie y parte de una unidad con historial son inmutables: basta buscar en unidades, no en detalles.
+        found_units = (
+            select(ConsumableUnit.id)
+            .join(Consumable, Consumable.id == ConsumableUnit.consumable_id)
+            .where(or_(ConsumableUnit.serial_number.ilike(term), Consumable.part_number.ilike(term)))
         )
+        by_code = select(MovementItem.movement_id).where(MovementItem.unit_id.in_(found_units))
         query = query.where(
             or_(
                 Movement.folio.ilike(term),

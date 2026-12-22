@@ -35,13 +35,14 @@ file_size_limit = "5MiB"
 [auth]
 enabled = true
 site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173/establecer-contrasena"]
+additional_redirect_urls = ["http://localhost:5173/establecer-contrasena", "http://localhost:4173/establecer-contrasena"]
 jwt_expiry = 3600
 enable_signup = false
 minimum_password_length = 10
 
+# En [auth.email] esta opción habilita el PROVEEDOR de correo; el registro público lo cierra [auth].enable_signup.
 [auth.email]
-enable_signup = false
+enable_signup = true
 enable_confirmations = true
 max_frequency = "1s"
 
