@@ -77,7 +77,7 @@ Abreviaturas: **Acc** `test_access.py`, **Inv** `test_inventory.py`, **Uni** `te
 ## Comprobaciones manuales
 
 - **Secretos (CA-048).** Se buscó la clave secreta local en el JavaScript servido por el contenedor y en el índice de Git: 0 coincidencias. En 46 líneas de log de la API no aparecieron tokens, claves ni series. El texto `sb_secret_` sí aparece en el build: es una comprobación de prefijo de `supabase-js`, no una clave.
-- **Respaldo.** Se siguió el procedimiento de [deployment.md](deployment.md#5-respaldo-y-recuperación) con la base de prueba local. Coincidieron el número de filas de cinco tablas y los permisos, y el rol de la API siguió sin poder alterar bitácora ni movimientos. No cubre Auth, Storage ni un proyecto remoto.
+- **Respaldo.** Se siguió el procedimiento de [deployment.md](deployment.md#5-respaldo-y-recuperación) con la base de prueba local. Coincidieron el número de filas de cinco tablas y los permisos, y el rol de la API pudo leer la copia pero no borrar la bitácora. No cubre Auth, Storage ni un proyecto remoto.
 
 ## Rendimiento
 
